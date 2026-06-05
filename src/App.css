@@ -1,0 +1,326 @@
+/* AeroSynth Audio Synth CSS */
+
+:root {
+  --accent-color: #8b5cf6;
+  --accent-glow: rgba(139, 92, 246, 0.25);
+  --bg-color: #07090e;
+  
+  --card-bg: rgba(18, 25, 41, 0.5);
+  --card-border: rgba(255, 255, 255, 0.05);
+  --card-border-hover: rgba(139, 92, 246, 0.25);
+  
+  --text-main: #f3f4f6;
+  --text-sub: #9ca3af;
+  --text-muted: #6b7280;
+  
+  --input-bg: rgba(10, 15, 30, 0.6);
+  --input-border: rgba(255, 255, 255, 0.08);
+}
+
+.aerosynth-container {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Header */
+.aerosynth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.logo-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-icon {
+  font-size: 32px;
+  background: rgba(139, 92, 246, 0.15);
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.logo-brand h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+/* Oscillator Selector buttons */
+.synth-type-selector {
+  display: flex;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.synth-type-selector button {
+  background: transparent;
+  border: none;
+  color: var(--text-sub);
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.synth-type-selector button.active, .synth-type-selector button:hover {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+/* Glass Cards */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.glass-card:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.glass-card h2 {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  font-size: 18px;
+  font-weight: 700;
+  border-left: 3px solid var(--accent-color);
+  padding-left: 10px;
+}
+
+/* Grid Layout */
+.aerosynth-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .aerosynth-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Visualizer Oscilloscope */
+.canvas-container {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.oscilloscope-canvas {
+  width: 100%;
+  height: 150px;
+  display: block;
+}
+
+/* Sliders details */
+.sliders-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.synth-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  outline: none;
+}
+
+.synth-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--accent-glow);
+  transition: transform 0.1s;
+}
+
+.synth-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* ADSR Envelope panel */
+.section-desc {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-top: -1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sliders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Color codes for ADSR sliders */
+.attack-slider::-webkit-slider-thumb { background: #06b6d4; }
+.decay-slider::-webkit-slider-thumb { background: #fbbf24; }
+.sustain-slider::-webkit-slider-thumb { background: #a855f7; }
+.release-slider::-webkit-slider-thumb { background: #f43f5e; }
+
+/* Keyboard styling */
+.keyboard-card {
+  margin-top: 1rem;
+}
+
+.piano-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.piano-header h2 {
+  margin: 0;
+}
+
+.badge {
+  background: var(--accent-glow);
+  color: #c084fc;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.piano-keys-container {
+  display: flex;
+  position: relative;
+  height: 180px;
+  background: #080a0f;
+  border-radius: 12px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+  user-select: none;
+}
+
+.piano-key {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.piano-key.white {
+  flex: 1;
+  background: linear-gradient(to bottom, #fff 0%, #eaeaea 100%);
+  border: 1px solid #111;
+  border-radius: 0 0 6px 6px;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+  color: #555;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.piano-key.white:hover {
+  background: linear-gradient(to bottom, #fff 0%, #dcdcdc 100%);
+}
+
+.piano-key.white.active {
+  background: linear-gradient(to bottom, #8b5cf6 0%, #7c3aed 100%) !important;
+  color: #fff;
+  border-color: #6d28d9;
+}
+
+.piano-key.black {
+  width: 30px;
+  height: 60%;
+  background: linear-gradient(to bottom, #2b2b2b 0%, #111 100%);
+  border: 1px solid #000;
+  border-radius: 0 0 4px 4px;
+  z-index: 2;
+  margin-left: -15px;
+  margin-right: -15px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  color: #888;
+  font-size: 8px;
+  font-weight: 700;
+  box-shadow: 0 5px 8px rgba(0,0,0,0.6);
+}
+
+.piano-key.black:hover {
+  background: linear-gradient(to bottom, #3d3d3d 0%, #1a1a1a 100%);
+}
+
+.piano-key.black.active {
+  background: linear-gradient(to bottom, #c084fc 0%, #a855f7 100%) !important;
+  color: #fff;
+  border-color: #9333ea;
+}
+
+.key-label {
+  pointer-events: none;
+}
